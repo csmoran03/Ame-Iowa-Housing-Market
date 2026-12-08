@@ -1,9 +1,8 @@
 ![](UTA-DataScience-Logo.png)
 
-# Project Title
+# Predicting the Price of Ames, Iowa
 
-* **One Sentence Summary** Ex: This repository holds an attempt to apply LSTMs to Stock Market using data from
-"Get Rich" Kaggle challenge (provide link). 
+*  The goal of this project was to predict housing prices by comparing Ridge Regression and Gradient Boosting Regressor models using a small housing market dataset sourced from Kaggle.
 
 ## Overview
 
