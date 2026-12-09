@@ -22,7 +22,12 @@ Two features, Pool Quality and Basement Quality have a large number of missing v
 #### Data Visualization
 
 <img width="626" height="485" alt="image" src="https://github.com/user-attachments/assets/0ddf8f5c-3320-4435-be36-83113aa34116" />
-As detailed in the visualization provided, there is a clear right side skew to the data. Any most of the outliers to the right side of the graph were kept, to allow the model to account for real world possibilities. Standardization was used to move the right skew to a more normal bell curve. The first was logarithmic standardization (np.log1p) and then hot-one encoding was used to turn some of the categorical text variables into binary numbers.
+
+<img width="508" height="456" alt="image" src="https://github.com/user-attachments/assets/98c9c946-a071-4607-807b-0be1d10a1441" />
+
+
+
+As detailed in the visualization provided, there is a clear right side skew to the data. Outliers shown on the box and whisker plot were kept to allow the model to account for real world possibilities. Standardization was used to move the right skew to a more normal bell curve. The first was logarithmic standardization (np.log1p) and then hot-one encoding was used to turn some of the categorical text variables into binary numbers.
 
 ### Problem Formulation
 
