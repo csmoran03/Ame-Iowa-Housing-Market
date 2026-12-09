@@ -54,7 +54,7 @@ The dataset used was a rather small sample. Ames, Iowa is not a large city when 
 
 ## How to reproduce results
 
-No specialized hardware is required to reproduce the results of this project. A simple python environment such as Google Colab is enough to get the results. A few different libraries are required such as ~numpy~
+No specialized hardware is required to reproduce the results of this project. A simple python environment such as Google Colab is enough to get the results. A few different libraries are required such as `numpy`
 
 ### Overview of files in repository
 
