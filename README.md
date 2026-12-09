@@ -31,11 +31,11 @@ As detailed in the visualization provided, there is a clear right side skew to t
 
 ### Problem Formulation
 
-The inputs for this would be the features related to home values. Key features such as Year Built, Overall Quality, Specific Neighborhood and Grade of Living Area drove value up, while other features such as houses built in Agricultural zones, houses in the Meadow Village neighborhood and abnormal sales would bring the price down. The end output of sales 
+The inputs for this would be the features related to home values. Key features such as Year Built, Overall Quality, Specific Neighborhood and Grade of Living Area drove value up, while other features such as houses built in Agricultural zones, houses in the Meadow Village neighborhood and abnormal sales would bring the price down. The output was the predicted sales prices. Two models chosen, Ridge Regression and Gradient Boost Regressor are the chosen models for a few reasons. Given the amount of noise caused by the hot-one encoding used, linear regression would not handle this well and lots of overfitting would happen. Ridge was chosen since an L2 penalty is applied shrinking the less important features. GBR was used as the more advanced alternative to ridge regression that can use non-linear patterns more effectively. By using both of these models, you get a bigger picture from both the complexity of the GBR and the simplicity of the more linear ridge model. 
 
 ### Training
 
-Training duration was different between the two models used. 0.03 seconds vs 7.31 seconds (Ridge vs GBR). Loss was different for each model as well. GBR was found to have a pretty aggressive drop in loss as the first 50 or so trees are made, but this plateaus as the model learns. Ridge does not use epochs, so this loss was not apparent with it. An unforeseen difficulty came from the Hot-One encoding used earlier, as this blew up the number of features from about 79 to over 270. This is why Ridge Regression was used. It's primary purpose was to act as a baseline compared to the more complex GBR.
+Training duration was different between the two models used. 0.03 seconds vs 7.31 seconds (Ridge vs GBR). Loss was different for each model as well. GBR was found to have a pretty aggressive drop in loss as the first 50 or so trees are made, but this plateaus as the model learns. Ridge does not use epochs. An unforeseen difficulty came from the Hot-One encoding used earlier, as this blew up the number of features from about 79 to over 270. This is why Ridge Regression was used. It's primary purpose was to act as a baseline compared to the more complex GBR.
 
 ### Performance Comparison
 
@@ -54,11 +54,7 @@ The dataset used was a rather small sample. Ames, Iowa is not a large city when 
 
 ## How to reproduce results
 
-* In this section, provide instructions at least one of the following:
-   * Reproduce your results fully, including training.
-   * Apply this package to other data. For example, how to use the model you trained.
-   * Use this package to perform their own study.
-* Also describe what resources to use for this package, if appropirate. For example, point them to Collab and TPUs.
+No specialized hardware is required to reproduce the results of this project. A simple python environment such as Google Colab is enough to get the results. A few different libraries are required such as ~numpy~
 
 ### Overview of files in repository
 
