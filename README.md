@@ -38,12 +38,11 @@ Two metrics are used as performance metrics: RMSE (log scaled) and R^2.
 
 ### Conclusions
 
-* State any conclusions you can infer from your work. Example: LSTM work better than GRU.
+For the prediction that was attempted, Ridge Regression is better than GBR. Gradient Boosting was slower to train, and had slightly worse results than Ridge. A key takeaway is that while Ridge is more optimal, this does not mean that Gradient Boosting is entirely unusable for this use case, and may even be good for comparison.
 
 ### Future Work
 
-* What would be the next thing that you would try.
-* What are some other studies that can be done starting from here.
+The dataset used was a rather small sample. Ames, Iowa is not a large city when you consider metrics like population or even total mileage size. Moving forward, using a dataset from a larger city from a different state to further test the model, could provide a different spread of real estate pricing. Not only this, but certain cities/states would have more different common features than Ames. A city/state with a warmer year round climate might be more likely to have houses with pools, which directly affects real estate price values and subsequently the model itself. 
 
 ## How to reproduce results
 
@@ -77,8 +76,12 @@ Two metrics are used as performance metrics: RMSE (log scaled) and R^2.
 
 ### Data
 
-* Point to where they can download the data.
-* Lead them through preprocessing steps, if necessary.
+The data used for this was found on Kaggle:
+https://www.kaggle.com/datasets/marcopale/housing 
+
+When visiting the link provided, there is a download button on the page that provides the option to download the dataset as a zip file. After extracting the zip file to a chosen path on their machine, one will have access to the total dataset as well as training/test/target files.
+
+There is a variety of other download options available if extracting a zip file is not the preferred option.
 
 ### Training
 
