@@ -6,10 +6,7 @@
 
 ## Overview
 
-* This section could contain a short paragraph which include the following:
-  * **Definition of the tasks / challenge**  Ex: The task, as defined by the Kaggle challenge is to use a time series of 12 features, sampled daily for 1 month, to predict the next day's price of a stock.
-  * **Your approach** Ex: The approach in this repository formulates the problem as regression task, using deep recurrent neural networks as the model with the full time series of features as input. We compared the performance of 3 different network architectures.
-  * **Summary of the performance achieved** Ex: Our best model was able to predict the next day stock price within 23%, 90% of the time. At the time of writing, the best performance on Kaggle of this metric is 18%.
+Using the Ames, Iowa Housing Dataset, I had the opportunity to clean and analyze a dataset, and then with a target variable of housing prices in mind, train a model to predict what housing prices would be based a number of features. The entire process felt very straight forward aside from some decision making regarding what to do with missing values, what type of model to use and what model would give the most accurate training and test results. Ridge Regression and Gradient Boosting Regressor were the final models decided to be used and were the results of each compared against each other. Results found that Ridge Regression slightly over-performed the GBR model, although both held close to the prediction line used. Training time difference was massive, with Ridge training 7 seconds faster. The Gradient Boosting model likely struggled due to the large amount of hot one encoding (79 to over 270 features).
 
 ## Summary of Workdone
 
@@ -17,12 +14,7 @@ Include only the sections that are relevant an appropriate.
 
 ### Data
 
-* Data:
-  * Type: For example
-    * Input: medical images (1000x1000 pixel jpegs), CSV file: image filename -> diagnosis
-    * Input: CSV file of features, output: signal/background flag in 1st column.
-  * Size: How much data?
-  * Instances (Train, Test, Validation Split): how many data points? Ex: 1000 patients for training, 200 for testing, none for validation
+The Data used was housing dataset. Available for use was a test and training sets, with a split of 75% for training and 25% for testing. The dataset included features that had affects on price levels such as Year Built, Brick Faced Exterior, Abnormal Sales. The size of the total dataset is 2930 observations and 82 Features.
 
 #### Preprocessing / Clean up
 
