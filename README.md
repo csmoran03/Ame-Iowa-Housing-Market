@@ -31,7 +31,7 @@ As detailed in the visualization provided, there is a clear right side skew to t
 
 ### Problem Formulation
 
-The inputs for this would be the features related to home values. Key features such as Year Built, Overall Quality, Specific Neighborhood and Grade of Living Area drove value up, while other features such as houses built in Agricultural zones, houses in the Meadow Village neighborhood and abnormal sales would bring the price down.
+The inputs for this would be the features related to home values. Key features such as Year Built, Overall Quality, Specific Neighborhood and Grade of Living Area drove value up, while other features such as houses built in Agricultural zones, houses in the Meadow Village neighborhood and abnormal sales would bring the price down. The end output of sales 
 
 ### Training
 
@@ -39,7 +39,10 @@ Training duration was different between the two models used. 0.03 seconds vs 7.3
 
 ### Performance Comparison
 
-Two metrics are used as performance metrics: RMSE (log scaled) and R^2.
+Two metrics are used as performance metrics: RMSE (log scaled) and R-squared. For the RMSE, the lower the number the better. The closer to 1, the better for R-squared and closer to 0 means the model was not useful in predicting the price. 
+
+<img width="1390" height="590" alt="image" src="https://github.com/user-attachments/assets/e1ebadca-d6ae-47a8-a317-1ef5117ea7a8" />
+
 
 ### Conclusions
 
