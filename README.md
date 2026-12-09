@@ -80,13 +80,13 @@ No specialized hardware is required to reproduce the results of this project. A 
 
 **Required Packages**
 
-Python (3.8 or higher) - Core language.
-pandas (1.2+) - For data manipulation, imputation, and DataFrame structures.
-numpy (1.19+) - For matrix algebra, array operations, and mathematical transformations.
-scikit-learn (0.24+) - For the machine learning models (Ridge, GradientBoostingRegressor), scaling (RobustScaler), and metric calculations.
-matplotlib (3.3+) - For static plotting and generating the loss curves.
-seaborn (0.11+) - For advanced statistical visualizations like the residual plots.
-jupyter - For executing the .ipynb notebook environment.
+* Python (3.8 or higher) - Core language.
+* pandas (1.2+) - For data manipulation, imputation, and DataFrame structures.
+* numpy (1.19+) - For matrix algebra, array operations, and mathematical transformations.
+* scikit-learn (0.24+) - For the machine learning models (Ridge, GradientBoostingRegressor), scaling (RobustScaler), and metric calculations.
+* matplotlib (3.3+) - For static plotting and generating the loss curves.
+* seaborn (0.11+) - For advanced statistical visualizations like the residual plots.
+* jupyter - For executing the .ipynb notebook environment.
 
 Google Colab is the recommended environment to be used for this project, as everything is pre-configured. This as well as ease of access and storage of the files.
 ### Data
@@ -106,7 +106,7 @@ There is a variety of other download options available if extracting a zip file 
 
 #### Performance Evaluation
 
-* Describe how to run the performance evaluation.
+At the end of the `pipeline.ipynb`, after the code is ran from top to bottom, graphs at the bottom of the page will appear, naming key price  drivers as well as two charts comparing the performance of the each model.
 
 
 
