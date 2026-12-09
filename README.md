@@ -72,7 +72,6 @@ No specialized hardware is required to reproduce the results of this project. A 
 * AmesHousing.csv    This this the original dataset
 * train.csv          Training split of 75%
 * test.csv           Testing split of 25%
-* final_ames_submission.csv    file featuring the final predicted data for 
 * pipeline.iypnb     The full workflow of building and running the model
 
 
