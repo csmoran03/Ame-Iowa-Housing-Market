@@ -103,9 +103,11 @@ There is a variety of other download options available if extracting a zip file 
 2. Preprocessing and Feature engineering - Run the notebook from top to bottom while checking for potential errors. There should not be any, but if running a different dataset they might be encountered.
 3. Training the baseline - Run the models. Once these are ran, comparisons can begin with visualizations.
 
-#### Performance Evaluation
+#### Citations
 
-At the end of the `pipeline.ipynb`, after the code is ran from top to bottom, graphs at the bottom of the page will appear, naming key price  drivers as well as two charts comparing the performance of the each model.
+
+**Dataset**
+* https://www.kaggle.com/datasets/marcopale/housing
 
 
 
