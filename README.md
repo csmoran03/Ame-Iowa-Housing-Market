@@ -10,7 +10,6 @@ Using the Ames, Iowa Housing Dataset, I had the opportunity to clean and analyze
 
 ## Summary of Workdone
 
-Include only the sections that are relevant an appropriate.
 
 ### Data
 
@@ -23,30 +22,19 @@ Two features, Pool Quality and Basement Quality have a large number of missing v
 #### Data Visualization
 
 <img width="626" height="485" alt="image" src="https://github.com/user-attachments/assets/0ddf8f5c-3320-4435-be36-83113aa34116" />
-
+As detailed in the visualization provided, there is a clear right side skew to the data. Any most of the outliers to the right side of the graph were kept, to allow the model to account for real world possibilities. Standardization was used to move the right skew to a more normal bell curve. The first was logarithmic standardization (np.log1p) and then hot-one encoding was used to turn some of the categorical text variables into binary numbers.
 
 ### Problem Formulation
 
-* Define:
-  * Input / Output
-  * Models
-    * Describe the different models you tried and why.
-  * Loss, Optimizer, other Hyperparameters.
+The inputs for this would be the features related to home values. Key features such as Year Built, Overall Quality, Specific Neighborhood and Grade of Living Area drove value up, while other features such as houses built in Agricultural zones, houses in the Meadow Village neighborhood and abnormal sales would bring the price down.
 
 ### Training
 
-* Describe the training:
-  * How you trained: software and hardware.
-  * How did training take.
-  * Training curves (loss vs epoch for test/train).
-  * How did you decide to stop training.
-  * Any difficulties? How did you resolve them?
+Training duration was different between the two models used. 0.03 seconds vs 7.31 seconds (Ridge vs GBR). Loss was different for each model as well. GBR was found to have a pretty aggressive drop in loss as the first 50 or so trees are made, but this plateaus as the model learns. Ridge does not use epochs, so this loss was not apparent with it. An unforeseen difficulty came from the Hot-One encoding used earlier, as this blew up the number of features from about 79 to over 270. This is why Ridge Regression was used. It's primary purpose was to act as a baseline compared to the more complex GBR.
 
 ### Performance Comparison
 
-* Clearly define the key performance metric(s).
-* Show/compare results in one table.
-* Show one (or few) visualization(s) of results, for example ROC curves.
+Two metrics are used as performance metrics: RMSE (log scaled) and R^2.
 
 ### Conclusions
 
