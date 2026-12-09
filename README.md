@@ -2,7 +2,7 @@
 
 # Predicting the Price of Ames, Iowa
 
-*  The goal of this project was to predict housing prices by comparing Ridge Regression and Gradient Boosting Regressor models using a small housing market dataset sourced from Kaggle.
+The goal of this project was to predict housing prices by comparing Ridge Regression and Gradient Boosting Regressor models using a small housing market dataset sourced from Kaggle.
 
 ## Overview
 
