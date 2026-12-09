@@ -54,30 +54,41 @@ The dataset used was a rather small sample. Ames, Iowa is not a large city when 
 
 ## How to reproduce results
 
-No specialized hardware is required to reproduce the results of this project. A simple python environment such as Google Colab is enough to get the results. A few different libraries are required such as `numpy`
+No specialized hardware is required to reproduce the results of this project. A simple python environment such as Google Colab is enough to get the results. A few different libraries are required such as `numpy`, `pandas`, and `scikit-learn` are required for various functions used in the model.
+
+**To run the model:**
+* Step One: Open a Google Colab or Jupyter Notebook Environment and load in the appropriate datasets. In this case `AmesHousing.csv`.
+* Step Two: Execute the pipeline. In the `pipeline.ipynb` file, the total steps to building the model with notes is available to use with the dataset provided.
+* Step Three: The run order will clean the data, as well as split the data into a split for training and testing, with final outputs being the RMSE and R-squared metrics as well as some visual representations of what is available.
+
+**To apply the model to a different dataset:**
+* Format the dataset to have the same headers as the original.
+* Strict Preprocessing is necessary to the model working as prescribed. This keeps the outliers from being dropped, or observations with missing values from being dropped. You **must** apply the same function used in the original data.
+* Matrix alignment is the last necessary step. A different dataset might have a different amount of features after hot-one encoding, and the new dataset must match the structure of the original training dataset structure.
 
 ### Overview of files in repository
 
-* Describe the directory structure, if any.
-* List all relavent files and describe their role in the package.
-* An example:
-  * utils.py: various functions that are used in cleaning and visualizing data.
-  * preprocess.ipynb: Takes input data in CSV and writes out data frame after cleanup.
-  * visualization.ipynb: Creates various visualizations of the data.
-  * models.py: Contains functions that build the various models.
-  * training-model-1.ipynb: Trains the first model and saves model during training.
-  * training-model-2.ipynb: Trains the second model and saves model during training.
-  * training-model-3.ipynb: Trains the third model and saves model during training.
-  * performance.ipynb: loads multiple trained models and compares results.
-  * inference.ipynb: loads a trained model and applies it to test data to create kaggle submission.
+**Files used:**
+* AmesHousing.csv    This this the original dataset
+* train.csv          Training split of 75%
+* test.csv           Testing split of 25%
+* final_ames_submission.csv    file featuring the final predicted data for 
+* pipeline.iypnb     The full workflow of building and running the model
 
-* Note that all of these notebooks should contain enough text for someone to understand what is happening.
 
 ### Software Setup
-* List all of the required packages.
-* If not standard, provide or point to instruction for installing the packages.
-* Describe how to install your package.
 
+**Required Packages**
+
+Python (3.8 or higher) - Core language.
+pandas (1.2+) - For data manipulation, imputation, and DataFrame structures.
+numpy (1.19+) - For matrix algebra, array operations, and mathematical transformations.
+scikit-learn (0.24+) - For the machine learning models (Ridge, GradientBoostingRegressor), scaling (RobustScaler), and metric calculations.
+matplotlib (3.3+) - For static plotting and generating the loss curves.
+seaborn (0.11+) - For advanced statistical visualizations like the residual plots.
+jupyter - For executing the .ipynb notebook environment.
+
+Google Colab is the recommended environment to be used for this project, as everything is pre-configured. This as well as ease of access and storage of the files.
 ### Data
 
 The data used for this was found on Kaggle:
@@ -89,16 +100,15 @@ There is a variety of other download options available if extracting a zip file 
 
 ### Training
 
-* Describe how to train the model
+1. Data Placement - With the environment setup ensure the files `test.csv` and `training.csv` are loaded in correctly.
+2. Preprocessing and Feature engineering - Run the notebook from top to bottom while checking for potential errors. There should not be any, but if running a different dataset they might be encountered.
+3. Training the baseline - Run the models. Once these are ran, comparisons can begin with visualizations.
 
 #### Performance Evaluation
 
 * Describe how to run the performance evaluation.
 
 
-## Citations
-
-* Provide any references.
 
 
 
