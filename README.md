@@ -15,7 +15,10 @@ The Data used was housing dataset. Available for use was a test and training set
 
 #### Preprocessing / Clean up
 
-Two features, Pool Quality and Basement Quality have a large number of missing values. To deal with this, using feature engineering "None" is put in place. This is because "NaN" for pool or basements would likely mean no pool or basement and would act as a penalty on the price. For any features that had missing mathematical data but the data has to exist, such a Lot Frontage, median values were substituted for "NaN" value. Some of the features had numerical features tied to the absence of that feature, and 0 was used to fill this in.
+* Missing data was mostly related to features that a particular house did not have, such as a basement or pool
+* Theses values were replaced with "None", since the absence of the feature would be a penalty on price
+* Some features such as `neighborhood` were hot one encoded, replacing string with binary for the model usuability
+
 
 #### Data Visualization
 
