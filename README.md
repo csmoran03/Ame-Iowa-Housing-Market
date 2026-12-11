@@ -9,18 +9,18 @@ Using the Ames, Iowa Housing Dataset, I had the opportunity to clean and analyze
 ## Summary of Workdone
 
 
-### Data
+## Data
 
 The Data used was housing dataset. Available for use was a test and training sets, with a split of 75% for training and 25% for testing. The dataset included features that had affects on price levels such as Year Built, Brick Faced Exterior, Abnormal Sales. The size of the total dataset is 2930 observations and 82 Features.
 
-#### Preprocessing / Clean up
+## Preprocessing / Clean up
 
 * Missing data was mostly related to features that a particular house did not have, such as a basement or pool
 * Theses values were replaced with "None", since the absence of the feature would be a penalty on price
 * Some features such as `neighborhood` were hot one encoded, replacing string with binary for the model usuability
 
 
-#### Data Visualization
+## Data Visualization
 
 <img width="626" height="485" alt="image" src="https://github.com/user-attachments/assets/0ddf8f5c-3320-4435-be36-83113aa34116" />
 
@@ -30,17 +30,13 @@ The Data used was housing dataset. Available for use was a test and training set
 
 As detailed in the visualization provided, there is a clear right side skew to the data. Outliers shown on the box and whisker plot were kept to allow the model to account for real world possibilities. Standardization was used to move the right skew to a more normal bell curve. The first was logarithmic standardization (np.log1p) and then hot-one encoding was used to turn some of the categorical text variables into binary numbers.
 
-### Problem Formulation
+## Problem Formulation
 
 The inputs for this would be the features related to home values. Key features such as Year Built, Overall Quality, Specific Neighborhood and Grade of Living Area drove value up, while other features such as houses built in Agricultural zones, houses in the Meadow Village neighborhood and abnormal sales would bring the price down. The output was the predicted sales prices. Two models chosen, Ridge Regression and Gradient Boost Regressor are the chosen models for a few reasons. Given the amount of noise caused by the hot-one encoding used, linear regression would not handle this well and lots of overfitting would happen. Ridge was chosen since an L2 penalty is applied shrinking the less important features. GBR was used as the more advanced alternative to ridge regression that can use non-linear patterns more effectively. By using both of these models, you get a bigger picture from both the complexity of the GBR and the simplicity of the more linear ridge model. 
 
-### Training
+## Training
 
 Training duration was different between the two models used. 0.03 seconds vs 7.31 seconds (Ridge vs GBR). Loss was different for each model as well. GBR was found to have a pretty aggressive drop in loss as the first 50 or so trees are made, but this plateaus as the model learns. Ridge does not use epochs. An unforeseen difficulty came from the Hot-One encoding used earlier, as this blew up the number of features from about 79 to over 270. This is why Ridge Regression was used. It's primary purpose was to act as a baseline compared to the more complex GBR.
-
-### Performance Comparison
-
-
 
 
 ## Model Performance Comparison
@@ -55,11 +51,6 @@ Training duration was different between the two models used. 0.03 seconds vs 7.3
 * **Sparsity & Generalization:** Ridge's L2 regularization penalizes noisy weights across the sparse one-hot encoded matrix, preventing the overfitting seen in tree-based splits.
 * **Efficiency:** Ridge trained over **41x faster** than Gradient Boosting (`0.13s` vs. `5.33s`), making it the strongest choice for deployment.
 
-### Visualizations
-![Residual Plots](outputs/residuals_plot.png)
-![Gradient Boosting Training Curve](outputs/training_curve.png)
-
-Two metrics are used as performance metrics: RMSE (log scaled) and R-squared. For the RMSE, the lower the number the better. The closer to 1, the better for R-squared and closer to 0 means the model was not useful in predicting the price. 
 
 <img width="1390" height="590" alt="image" src="https://github.com/user-attachments/assets/e1ebadca-d6ae-47a8-a317-1ef5117ea7a8" />
 
