@@ -40,6 +40,25 @@ Training duration was different between the two models used. 0.03 seconds vs 7.3
 
 ### Performance Comparison
 
+
+
+
+## Model Performance Comparison
+
+| Model | Configuration | RMSE (Log Scale / RMSLE) | R² (Explained Variance) | Training Time | Key Takeaway |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| **Ridge Regression (Baseline)** | `alpha=10.0` (L2 Regularization) | **0.0951** *(~9.5% avg. error)* | **0.9496** *(94.96%)* | **0.13 s** | **Winner:** Lowest error, handles 273 sparse features cleanly, and trains ~41x faster |
+| **Gradient Boosting Regressor (Advanced)** | `n_estimators=200`, `learning_rate=0.05`, `max_depth=4` | 0.1038 *(~10.4% avg. error)* | 0.9401 *(94.01%)* | 5.33 s | Strong accuracy, but slightly overfits sparse one-hot categories and costs more compute |
+
+### Key Findings
+* **Accuracy:** Evaluated on an 80/20 split across 273 engineered features, **Ridge Regression** achieved an **8.4% lower error rate** and explained nearly **1% more price variance** than Gradient Boosting.
+* **Sparsity & Generalization:** Ridge's L2 regularization penalizes noisy weights across the sparse one-hot encoded matrix, preventing the overfitting seen in tree-based splits.
+* **Efficiency:** Ridge trained over **41x faster** than Gradient Boosting (`0.13s` vs. `5.33s`), making it the strongest choice for deployment.
+
+### Visualizations
+![Residual Plots](outputs/residuals_plot.png)
+![Gradient Boosting Training Curve](outputs/training_curve.png)
+
 Two metrics are used as performance metrics: RMSE (log scaled) and R-squared. For the RMSE, the lower the number the better. The closer to 1, the better for R-squared and closer to 0 means the model was not useful in predicting the price. 
 
 <img width="1390" height="590" alt="image" src="https://github.com/user-attachments/assets/e1ebadca-d6ae-47a8-a317-1ef5117ea7a8" />
